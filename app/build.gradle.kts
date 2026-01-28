@@ -5,9 +5,8 @@ plugins {
 }
 
 dependencies {
-//    implementation(projects.featureFavorites)
-//    implementation(projects.featureListStreams)
-//    implementation(projects.featureProfile)
+    implementation(projects.feature.listStreams)
+    implementation(projects.feature.categories)
     implementation(projects.core.common)
     implementation(projects.core.ui)
     implementation(projects.core.navigation)

@@ -11,6 +11,8 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.onepercentbetter.categories.presentation.navigation.categoriesNavigation
+import com.onepercentbetter.list_streams.list.presentation.navigation.listStreamsNavGraph
 import com.onepercentbetter.splash.presentation.navigation.splashNavGraph
 import com.onepercentbetter.navigation.bottomnavigation.OPBBottomNavigation
 import com.onepercentbetter.navigation.routes.BottomNavRoutes
@@ -20,32 +22,7 @@ import com.onepercentbetter.navigation.routes.Routes
 fun NavigationGraph(navController: NavHostController) {
     NavHost(navController = navController, startDestination = Routes.SPLASH) {
         splashNavGraph(navController = navController)
-//        listStreamsNavGraph(navController = navController)
-//        searchStreamsNavGraph(navController = navController)
-//        detailStreamNavGraph(navController = navController)
-        temporaryFun(BottomNavRoutes.GAMES, navController)
-        temporaryFun(BottomNavRoutes.NEWS, navController)
-        temporaryFun(BottomNavRoutes.SCENES, navController)
-        temporaryFun(BottomNavRoutes.DOWNLOADS, navController)
-//        profilePickerStreamNavGraph(navController = navController)
-    }
-}
-
-fun NavGraphBuilder.temporaryFun(route: String, navController: NavController) {
-    composable(route = route) {
-        example(navController = navController, route)
-    }
-}
-
-@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun example(navController: NavController, route: String) {
-    Scaffold(
-        bottomBar = {
-            OPBBottomNavigation(navController = navController)
-        }
-    ) { _ ->
-        Text(text = route, color = Color.White)
+        listStreamsNavGraph(navController = navController)
+        categoriesNavigation(navController = navController)
     }
 }

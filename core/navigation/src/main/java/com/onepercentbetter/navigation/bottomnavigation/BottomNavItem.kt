@@ -24,21 +24,6 @@ sealed class BottomNavItem(
             R.string.bottom_nav_games,
             R.drawable.ic_games_unselected,
             R.drawable.ic_games_selected,
-            BottomNavRoutes.GAMES
+            BottomNavRoutes.CATEGORIES
         )
-
-    object News :
-        BottomNavItem(
-            R.string.bottom_nav_news,
-            R.drawable.ic_news_unselected,
-            R.drawable.ic_news_selected,
-            BottomNavRoutes.NEWS
-        )
-
-    object Downloads : BottomNavItem(
-        R.string.bottom_nav_downloads,
-        R.drawable.ic_downloads_unselected,
-        R.drawable.ic_downloads_selected,
-        BottomNavRoutes.DOWNLOADS
-    )
 }

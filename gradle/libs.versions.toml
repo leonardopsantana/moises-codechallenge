@@ -51,6 +51,9 @@ lottie = "5.2.0"
 #Room Database
 room = "2.5.2"
 android_youtube_player_version = "12.0.0"
+jetbrainsKotlinJvm = "2.0.21"
+junit = "1.3.0"
+espressoCore = "3.7.0"
 
 
 [libraries]
@@ -135,6 +138,8 @@ roomKtx = { group = "androidx.room", name = "room-ktx", version.ref = "room"}
 
 android_youtube_player = { group = "com.pierfrancescosoffritti.androidyoutubeplayer", name = "core", version.ref = "android_youtube_player_version" }
 dokka = { group = "org.jetbrains.dokka", name = "android-documentation-plugin", version.ref = "dokka" }
+ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junit" }
+espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
 
 [bundles]
 room = ["roomRuntime","roomKtx"]
@@ -158,3 +163,4 @@ dokka = { id = "org.jetbrains.dokka", version.ref = "dokka"}
 
 kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
 detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
+jetbrains-kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "jetbrainsKotlinJvm" }

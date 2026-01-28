@@ -8,6 +8,7 @@ plugins {
     alias(libs.plugins.ksp) apply false
     alias(libs.plugins.dokka) apply false
     alias(libs.plugins.kover) apply false
+//    alias(libs.plugins.jetbrains.kotlin.jvm) apply false
 }
 
 tasks.register("clean", Delete::class) {

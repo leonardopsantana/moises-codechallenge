@@ -20,8 +20,6 @@ import com.onepercentbetter.navigation.helper.currentRoute
 private val bottomMenuItems = listOf(
     BottomNavItem.Home,
     BottomNavItem.Games,
-    BottomNavItem.News,
-    BottomNavItem.Downloads
 )
 
 @Composable

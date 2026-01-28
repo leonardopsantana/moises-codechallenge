@@ -11,7 +11,7 @@ import com.onepercentbetter.splash.presentation.screens.SplashScreen
 fun NavGraphBuilder.splashNavGraph(navController: NavHostController) {
     composable(Routes.SPLASH) {
         SplashScreen(
-            onAnimationFinished = { }
+            onAnimationFinished = { navController.navigate(BottomNavRoutes.HOME) }
         )
     }
 }
