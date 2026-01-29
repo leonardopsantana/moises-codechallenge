@@ -19,9 +19,9 @@ sealed class BottomNavItem(
             BottomNavRoutes.HOME
         )
 
-    object Games :
+    object Categories :
         BottomNavItem(
-            R.string.bottom_nav_games,
+            R.string.bottom_nav_categories,
             R.drawable.ic_games_unselected,
             R.drawable.ic_games_selected,
             BottomNavRoutes.CATEGORIES

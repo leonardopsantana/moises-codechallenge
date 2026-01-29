@@ -12,11 +12,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.material3.rememberTopAppBarState
@@ -36,105 +37,30 @@ import com.onepercentbetter.core.ui.theme.ThemePreviews
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OPBTopBar(
-    scrollBehavior: TopAppBarScrollBehavior,
-    onNavigateProfilePicker: () -> Unit = {},
-    onNavigateSearchScreen: () -> Unit = {},
-    onSelectedProfilePicture: String
+    title: String,
+    scrollBehavior: TopAppBarScrollBehavior
 ) {
-    Box(modifier = Modifier.background(color = Colors.MidnightBlue)) {
-        OPBTopBar(
-            onNavigateProfilePicker = { onNavigateProfilePicker() },
-            onNavigateSearchScreen = { onNavigateSearchScreen() },
-            profilePicture = onSelectedProfilePicture
-        )
-        OPBTopBar(modifier = Modifier.padding(top = 50.dp), scrollBehavior)
-    }
-}
-
-@Composable
-private fun OPBTopBar(
-    onNavigateProfilePicker: () -> Unit = {},
-    onNavigateSearchScreen: () -> Unit = {},
-    profilePicture: String
-) {
-    Row(
-        modifier = Modifier
-            .height(50.dp)
-    ) {
-        IconButton(
-            modifier = Modifier
-                .fillMaxHeight()
-                .padding(vertical = 4.dp),
-            onClick = { /* todo */ }
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_netflix),
-                contentDescription = null,
-                tint = Color.Unspecified,
-            )
-        }
-        Spacer(modifier = Modifier.weight(1f))
-
-        IconButton(
-            modifier = Modifier.fillMaxHeight(),
-            onClick = {
-                onNavigateSearchScreen.invoke()
-            }
-        ) {
-            Icon(
-                imageVector = Icons.Default.Search,
-                contentDescription = null,
-                tint = Color.White,
-            )
-        }
-
-        IconButton(
-            modifier = Modifier.fillMaxHeight(),
-            onClick = { onNavigateProfilePicker() }
-        ) {
-            AsyncImage(
-                modifier = Modifier
-                    .height(24.dp)
-                    .clip(RoundedCornerShape(4.dp)),
-                model = profilePicture,
-                error = painterResource(id = R.drawable.perfil_fake),
-                placeholder = painterResource(id = R.drawable.perfil_fake),
-                contentDescription = null
-            )
-        }
-    }
+    OPBTopBar(modifier = Modifier.padding(top = 50.dp), scrollBehavior, title)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun OPBTopBar(modifier: Modifier, scrollBehavior: TopAppBarScrollBehavior) {
-    TopAppBar(
+private fun OPBTopBar(
+    modifier: Modifier,
+    scrollBehavior: TopAppBarScrollBehavior,
+    title: String,
+) {
+    CenterAlignedTopAppBar(
         modifier = modifier,
         windowInsets = WindowInsets(top = 0.dp),
-        title = {},
+        title = {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleLarge
+            )
+        },
         scrollBehavior = scrollBehavior,
-        actions = {
-            Row(
-                horizontalArrangement = Arrangement.SpaceEvenly,
-                modifier = Modifier.padding(horizontal = 40.dp)
-            ) {
-                Text(
-                    text = stringResource(id = R.string.topbar_shows),
-                    modifier = Modifier.weight(1f),
-                    color = Color.White
-                )
-                Text(
-                    text = stringResource(id = R.string.topbar_movies),
-                    modifier = Modifier.weight(1f),
-                    color = Color.White
-                )
-                Text(
-                    text = stringResource(id = R.string.topbar_categories),
-                    modifier = Modifier.weight(1f),
-                    color = Color.White
-                )
-            }
-        }, colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
+        colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
     )
 }
 
@@ -147,8 +73,7 @@ fun OPBTopBarPreview() {
             scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(
                 rememberTopAppBarState()
             ),
-            onNavigateProfilePicker = {},
-            onSelectedProfilePicture = String()
+            title = "Title"
         )
     }
 }

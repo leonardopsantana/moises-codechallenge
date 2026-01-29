@@ -1,0 +1,27 @@
+package com.onepercentbetter.routine.list.data
+
+import com.onepercentbetter.routine.list.data.model.GenresResponse
+import com.onepercentbetter.routine.list.data.model.ListStreamResponse
+import com.onepercentbetter.networking.handleError.NetworkResponse
+import retrofit2.http.GET
+import retrofit2.http.Query
+
+interface ListStreamService {
+    @GET("discover/movie")
+    suspend fun getMovies(@Query("with_genres") genres: String) : NetworkResponse<ListStreamResponse>
+
+    @GET("discover/movie")
+    suspend fun getPaginatedMovies(
+        @Query("with_genres") genres: String,
+        @Query("page") page: Int
+    ) : NetworkResponse<ListStreamResponse>
+
+    @GET("genre/movie/list")
+    suspend fun getGenres(): NetworkResponse<GenresResponse>
+
+    @GET("discover/movie")
+    suspend fun getTopRatedMovies(
+        @Query("sort_by") sortBy: String = "vote_average.desc",
+        @Query("page") page: Int = 1
+    ): NetworkResponse<ListStreamResponse>
+}

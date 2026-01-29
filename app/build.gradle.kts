@@ -5,7 +5,7 @@ plugins {
 }
 
 dependencies {
-    implementation(projects.feature.listStreams)
+    implementation(projects.feature.routine)
     implementation(projects.feature.categories)
     implementation(projects.core.common)
     implementation(projects.core.ui)

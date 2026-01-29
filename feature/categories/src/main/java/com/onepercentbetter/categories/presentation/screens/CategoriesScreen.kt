@@ -1,29 +1,45 @@
 package com.onepercentbetter.categories.presentation.screens
 
 import android.annotation.SuppressLint
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FabPosition
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,7 +48,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -41,6 +61,11 @@ import com.onepercentbetter.categories.domain.model.Category
 import com.onepercentbetter.core.ui.theme.ThemePreviews
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
+import androidx.core.graphics.toColorInt
+import com.onepercentbetter.core.ui.components.OPBTopBar
+import com.onepercentbetter.feature.categories.R
+import com.onepercentbetter.navigation.bottomnavigation.BottomNavItem
+import com.onepercentbetter.navigation.bottomnavigation.OPBBottomNavigation
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @OptIn(ExperimentalMaterial3Api::class)
@@ -53,21 +78,41 @@ fun CategoriesScreen(
     val sheetState = rememberModalBottomSheetState()
     val scope = rememberCoroutineScope()
     var showBottomSheet by remember { mutableStateOf(false) }
+    val scrollBehavior =
+        TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text("Categories") }) },
+        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        topBar = {
+            OPBTopBar(
+                title = stringResource(BottomNavItem.Categories.title),
+                scrollBehavior = scrollBehavior,
+            )
+        },
+        bottomBar = {
+            OPBBottomNavigation(navController = navController)
+        },
+        floatingActionButtonPosition = FabPosition.Center,
         floatingActionButton = {
-            FloatingActionButton(onClick = { showBottomSheet = true }) {
-                Icon(Icons.Default.Add, contentDescription = "Add Category")
+            FloatingActionButton(
+                onClick = { showBottomSheet = true },
+                containerColor = MaterialTheme.colorScheme.primary,
+            ) {
+                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.add_category))
             }
         },
     ) { paddingValues ->
-        Box(modifier = Modifier.padding(paddingValues)) {
+        Box(
+            modifier = Modifier
+                .padding(paddingValues)
+                .background(MaterialTheme.colorScheme.background)
+        ) {
             when (val state = uiState) {
                 is CategoriesUIState.Success -> CategoryGrid(categories = state.categories)
                 is CategoriesUIState.Loading ->
                     CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
-                is CategoriesUIState.Error -> Text("Error loading categories")
+
+                is CategoriesUIState.Error -> Text(stringResource(R.string.error_loading_categories))
             }
         }
     }
@@ -107,57 +152,126 @@ fun CategoryGrid(categories: List<Category>) {
 
 @Composable
 fun CategoryCard(category: Category) {
-    Card {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = Color(category.color.toColorInt())),
+    ) {
         Column(
             modifier = Modifier.padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Box(
                 modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-//                .background(Color(android.graphics.Color.parseColor(category.color))),
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp)
             )
             Text(text = category.name)
         }
     }
 }
 
+val defaultColors = listOf(
+    Color.Red,
+    Color.Green,
+    Color.Blue,
+    Color.Yellow,
+    Color.Cyan,
+    Color.Magenta,
+    Color.Gray,
+    Color.Black,
+)
+
+fun Color.toHexString(): String {
+    return String.format("#%06X", (0xFFFFFF and this.toArgb()))
+}
+
 @Composable
 fun AddCategoryForm(onAddCategory: (Category) -> Unit) {
     var name by remember { mutableStateOf(TextFieldValue("")) }
-    var color by remember { mutableStateOf(TextFieldValue("")) }
+    var selectedColor by remember { mutableStateOf(defaultColors.first()) }
+    val isButtonEnabled = name.text.isNotBlank()
 
     Column(
         modifier =
-        Modifier
-            .fillMaxWidth()
-            .padding(16.dp),
+            Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        Text(
+            stringResource(R.string.add_new_category),
+            style = MaterialTheme.typography.headlineSmall
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+
         TextField(
             value = name,
             onValueChange = { name = it },
-            label = { Text("Category Name") },
+            label = { Text(stringResource(R.string.category_name)) },
+            modifier = Modifier.fillMaxWidth(),
         )
-        TextField(
-            value = color,
-            onValueChange = { color = it },
-            label = { Text("Category Color (Hex)") },
-        )
-        FloatingActionButton(
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Text(stringResource(R.string.select_a_color), style = MaterialTheme.typography.titleMedium)
+        Spacer(modifier = Modifier.height(8.dp))
+
+        LazyRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            contentPadding = PaddingValues(horizontal = 8.dp),
+        ) {
+            items(defaultColors) { color ->
+                ColorPickerItem(
+                    color = color,
+                    isSelected = color == selectedColor,
+                    onClick = { selectedColor = color },
+                )
+            }
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Button(
             onClick = {
                 val category =
                     Category(
                         id = name.text.lowercase(),
                         name = name.text,
-                        color = color.text,
+                        color = selectedColor.toHexString(),
                     )
                 onAddCategory(category)
             },
+            enabled = isButtonEnabled,
+            modifier = Modifier.fillMaxWidth(),
         ) {
-            Text("Add")
+            Text(stringResource(R.string.add))
+        }
+    }
+}
+
+@Composable
+fun ColorPickerItem(
+    color: Color,
+    isSelected: Boolean,
+    onClick: () -> Unit,
+) {
+    Box(
+        modifier = Modifier
+            .size(40.dp)
+            .clip(CircleShape)
+            .background(color)
+            .clickable(onClick = onClick)
+            .border(
+                width = 2.dp,
+                color = if (isSelected) MaterialTheme.colorScheme.onSurface else Color.Transparent,
+                shape = CircleShape,
+            ),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (isSelected) {
+            Icon(
+                imageVector = Icons.Default.Check,
+                contentDescription = stringResource(R.string.selected),
+                tint = MaterialTheme.colorScheme.onSurface,
+            )
         }
     }
 }
@@ -165,5 +279,12 @@ fun AddCategoryForm(onAddCategory: (Category) -> Unit) {
 @ThemePreviews
 @Composable
 fun CategoriesScreenPreview() {
-    Box(modifier = Modifier.fillMaxSize())
+    val mockCategories =
+        listOf(
+            Category(id = "1", name = "Action", color = "#FF0000"),
+            Category(id = "2", name = "Comedy", color = "#00FF00"),
+            Category(id = "3", name = "Horror", color = "#0000FF"),
+            Category(id = "4", name = "Sci-Fi", color = "#FFFF00"),
+        )
+    CategoryGrid(categories = mockCategories)
 }

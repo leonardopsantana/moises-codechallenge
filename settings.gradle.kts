@@ -25,7 +25,7 @@ include(":core:ui")
 include(":core:navigation")
 include(":core:networking")
 include(":feature")
-include(":feature:list-streams")
+include(":feature:routine")
 include(":feature:categories")
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")

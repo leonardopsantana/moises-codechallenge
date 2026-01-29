@@ -11,7 +11,6 @@ import com.onepercentbetter.categories.presentation.screens.CategoriesScreen
 import com.onepercentbetter.navigation.routes.BottomNavRoutes.CATEGORIES
 import org.koin.compose.module.rememberKoinModules
 import org.koin.core.annotation.KoinExperimentalAPI
-import org.koin.ksp.generated.module
 
 fun NavGraphBuilder.categoriesNavigation(navController: NavHostController) {
     composable(CATEGORIES) { nav ->
