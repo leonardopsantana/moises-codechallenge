@@ -24,3 +24,5 @@ fun NavGraphBuilder.routineNavGraph(navController: NavHostController) {
         RoutineScreen(navController = navController)
     }
 }
+
+
