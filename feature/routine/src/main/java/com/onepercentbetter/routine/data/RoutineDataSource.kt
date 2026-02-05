@@ -1,14 +1,14 @@
-package com.onepercentbetter.routine.list.data
+package com.onepercentbetter.routine.data
 
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
-import com.onepercentbetter.routine.list.domain.model.Stream
-import com.onepercentbetter.routine.list.domain.toListStream
+import com.onepercentbetter.routine.domain.model.Stream
+import com.onepercentbetter.routine.domain.toListStream
 import com.onepercentbetter.networking.handleError.NetworkResponse
 
 @Suppress("TooGenericExceptionCaught", "UseCheckOrError")
-class StreamDataSource(
-    private val service: ListStreamService,
+class RoutineDataSource(
+    private val service: RoutineService,
     private val genreId: Long,
     private val genreName: String,
 ) : PagingSource<Int, Stream>() {

@@ -1,6 +1,6 @@
-package com.onepercentbetter.routine.list.di
+package com.onepercentbetter.routine.di
 
-import com.onepercentbetter.routine.list.data.ListStreamService
+import com.onepercentbetter.routine.data.RoutineService
 import org.koin.core.annotation.ComponentScan
 import org.koin.core.annotation.Factory
 import org.koin.core.annotation.Module
@@ -8,13 +8,13 @@ import org.koin.core.context.GlobalContext
 import retrofit2.Retrofit
 
 @Module
-@ComponentScan("com.onepercentbetter.list_streams.list")
-class ListStreamModule {
+@ComponentScan("com.onepercentbetter.routine")
+class ServiceModule {
 
     @Factory
-    fun service(): ListStreamService {
+    fun service(): RoutineService {
         val koin = GlobalContext.get()
         val retrofit = koin.get<Retrofit>()
-        return retrofit.create(ListStreamService::class.java)
+        return retrofit.create(RoutineService::class.java)
     }
 }

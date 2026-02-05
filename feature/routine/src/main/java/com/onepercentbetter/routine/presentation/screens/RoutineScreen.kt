@@ -1,4 +1,4 @@
-package com.onepercentbetter.routine.list.presentation.screens
+package com.onepercentbetter.routine.presentation.screens
 
 import android.annotation.SuppressLint
 import androidx.compose.foundation.background

@@ -4,9 +4,10 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import com.onepercentbetter.categories.presentation.navigation.categoriesNavigation
-import com.onepercentbetter.routine.list.presentation.navigation.routineNavGraph
+import com.onepercentbetter.routine.presentation.navigation.routineNavGraph
 import com.onepercentbetter.splash.presentation.navigation.splashNavGraph
 import com.onepercentbetter.navigation.routes.Routes
+import com.onepercentbetter.routine.presentation.navigation.routineNavGraph
 
 @Composable
 fun NavigationGraph(navController: NavHostController) {

@@ -1,7 +1,7 @@
-package com.onepercentbetter.routine.list.domain
+package com.onepercentbetter.routine.domain
 
-import com.onepercentbetter.routine.list.data.ListStreamRepository
-import com.onepercentbetter.routine.list.domain.model.Genre
+import com.onepercentbetter.routine.data.RoutineRepository
+import com.onepercentbetter.routine.domain.model.Genre
 import kotlinx.coroutines.flow.Flow
 import org.koin.core.annotation.Factory
 
@@ -11,7 +11,7 @@ interface GetGenresUseCase {
 
 @Factory
 class GetGenresUseCaseImpl(
-    private val repository: ListStreamRepository
+    private val repository: RoutineRepository
 ) : GetGenresUseCase {
     override suspend fun invoke(): Flow<List<Genre>> {
         return repository.getGenres()

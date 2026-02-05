@@ -1,9 +1,9 @@
-package com.onepercentbetter.routine.list.domain
+package com.onepercentbetter.routine.domain
 
 import androidx.paging.PagingData
-import com.onepercentbetter.routine.list.data.ListStreamRepository
-import com.onepercentbetter.routine.list.domain.model.Genre
-import com.onepercentbetter.routine.list.domain.model.Stream
+import com.onepercentbetter.routine.data.RoutineRepository
+import com.onepercentbetter.routine.domain.model.Genre
+import com.onepercentbetter.routine.domain.model.Stream
 import kotlinx.coroutines.flow.Flow
 import org.koin.core.annotation.Factory
 
@@ -13,7 +13,7 @@ interface ListStreamUseCase {
 
 @Factory
 class ListStreamUseCaseImpl(
-    private val repository: ListStreamRepository
+    private val repository: RoutineRepository
 ) : ListStreamUseCase {
     override operator fun invoke(genre: Genre): Flow<PagingData<Stream>> {
         return repository.loadMovies(genre)

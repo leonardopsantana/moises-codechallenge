@@ -1,10 +1,10 @@
-package com.onepercentbetter.routine.list.presentation.screens
+package com.onepercentbetter.routine.presentation.screens
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.onepercentbetter.routine.list.domain.GetGenresUseCase
-import com.onepercentbetter.routine.list.domain.GetTopRatedStream
-import com.onepercentbetter.routine.list.domain.ListStreamUseCase
+import com.onepercentbetter.routine.domain.GetGenresUseCase
+import com.onepercentbetter.routine.domain.GetTopRatedStream
+import com.onepercentbetter.routine.domain.ListStreamUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn

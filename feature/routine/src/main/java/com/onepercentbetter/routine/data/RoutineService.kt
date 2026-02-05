@@ -1,12 +1,12 @@
-package com.onepercentbetter.routine.list.data
+package com.onepercentbetter.routine.data
 
-import com.onepercentbetter.routine.list.data.model.GenresResponse
-import com.onepercentbetter.routine.list.data.model.ListStreamResponse
+import com.onepercentbetter.routine.data.model.GenresResponse
+import com.onepercentbetter.routine.data.model.ListStreamResponse
 import com.onepercentbetter.networking.handleError.NetworkResponse
 import retrofit2.http.GET
 import retrofit2.http.Query
 
-interface ListStreamService {
+interface RoutineService {
     @GET("discover/movie")
     suspend fun getMovies(@Query("with_genres") genres: String) : NetworkResponse<ListStreamResponse>
 

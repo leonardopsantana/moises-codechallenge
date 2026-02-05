@@ -171,14 +171,14 @@ fun CategoryCard(category: Category) {
 }
 
 val defaultColors = listOf(
-    Color.Red,
-    Color.Green,
-    Color.Blue,
-    Color.Yellow,
-    Color.Cyan,
-    Color.Magenta,
-    Color.Gray,
-    Color.Black,
+    Color(0xFFBB86FC), // Light Purple
+    Color(0xFF03DAC6), // Teal
+    Color(0xFF3700B3), // Deep Purple
+    Color(0xFF009688), // Greenish Teal
+    Color(0xFF1976D2), // Medium Blue
+    Color(0xFF64B5F6), // Light Blue
+    Color(0xFF9575CD), // Lighter Purple
+    Color(0xFF4DB6AC), // Lighter Teal
 )
 
 fun Color.toHexString(): String {

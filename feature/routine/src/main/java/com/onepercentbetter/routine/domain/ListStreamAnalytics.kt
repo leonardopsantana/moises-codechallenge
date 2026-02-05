@@ -1,4 +1,4 @@
-package com.onepercentbetter.routine.list.domain
+package com.onepercentbetter.routine.domain
 
 import org.koin.core.annotation.Factory
 

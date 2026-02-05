@@ -1,11 +1,11 @@
-package com.onepercentbetter.routine.list.domain
+package com.onepercentbetter.routine.domain
 
-import com.onepercentbetter.routine.list.data.model.GenresResponse
-import com.onepercentbetter.routine.list.data.model.ListStreamResponse
-import com.onepercentbetter.routine.list.data.model.StreamResponse
-import com.onepercentbetter.routine.list.domain.model.Genre
-import com.onepercentbetter.routine.list.domain.model.ListStream
-import com.onepercentbetter.routine.list.domain.model.Stream
+import com.onepercentbetter.routine.data.model.GenresResponse
+import com.onepercentbetter.routine.data.model.ListStreamResponse
+import com.onepercentbetter.routine.data.model.StreamResponse
+import com.onepercentbetter.routine.domain.model.Genre
+import com.onepercentbetter.routine.domain.model.ListStream
+import com.onepercentbetter.routine.domain.model.Stream
 import com.onepercentbetter.networking.Url
 
 fun ListStreamResponse.toListStream(genre: String): ListStream =

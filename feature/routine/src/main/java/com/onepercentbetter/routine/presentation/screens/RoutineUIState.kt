@@ -1,4 +1,4 @@
-package com.onepercentbetter.routine.list.presentation.screens
+package com.onepercentbetter.routine.presentation.screens
 
 sealed interface RoutineUIState {
     data object Loading : RoutineUIState

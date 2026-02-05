@@ -1,4 +1,4 @@
-package com.onepercentbetter.routine.list.data.model
+package com.onepercentbetter.routine.data.model
 
 data class GenreResponse(
     val id: Long,

@@ -1,4 +1,4 @@
-package com.onepercentbetter.routine.list.data.model
+package com.onepercentbetter.routine.data.model
 
 @Suppress("ConstructorParameterNaming")
 data class StreamResponse(
