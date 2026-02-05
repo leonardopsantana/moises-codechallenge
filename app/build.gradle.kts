@@ -7,6 +7,7 @@ plugins {
 dependencies {
     implementation(projects.feature.routine)
     implementation(projects.feature.categories)
+    implementation(projects.feature.goals)
     implementation(projects.core.common)
     implementation(projects.core.ui)
     implementation(projects.core.navigation)

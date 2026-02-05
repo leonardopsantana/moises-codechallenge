@@ -3,7 +3,6 @@ package com.onepercentbetter.di
 import android.content.res.Resources
 import com.onepercentbetter.common.qualifier.QualifierDispatcherIO
 import com.onepercentbetter.database.di.DatabaseModule
-import com.onepercentbetter.di.AppModule.module
 import com.onepercentbetter.networking.di.NetworkModule
 import kotlinx.coroutines.Dispatchers
 import org.koin.android.ext.koin.androidContext

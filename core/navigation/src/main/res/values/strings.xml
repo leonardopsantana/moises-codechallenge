@@ -3,5 +3,6 @@
     <!-- region Bottom Nav Items -->
     <string name="bottom_nav_home">Routine</string>
     <string name="bottom_nav_categories">Categories</string>
+    <string name="bottom_nav_goals">Goals</string>
     <!-- endregion Bottom Nav Items -->
 </resources>

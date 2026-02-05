@@ -26,4 +26,12 @@ sealed class BottomNavItem(
             R.drawable.ic_games_selected,
             BottomNavRoutes.CATEGORIES
         )
+
+    object Goals :
+        BottomNavItem(
+            R.string.bottom_nav_goals,
+            R.drawable.ic_games_unselected, // TODO: Replace with a real icon
+            R.drawable.ic_games_selected, // TODO: Replace with a real icon
+            BottomNavRoutes.GOALS
+        )
 }

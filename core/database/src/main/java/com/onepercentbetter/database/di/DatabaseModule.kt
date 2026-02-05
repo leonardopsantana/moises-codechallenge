@@ -16,5 +16,6 @@ object DatabaseModule {
         single { OPBDatabase.getInstance(get()) }
         single { get<OPBDatabase>().favoriteDao() }
         single { get<OPBDatabase>().categoryDao() }
+        single { get<OPBDatabase>().goalDao() }
     }
 }

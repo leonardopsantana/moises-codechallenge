@@ -27,6 +27,6 @@ include(":core:networking")
 include(":feature")
 include(":feature:routine")
 include(":feature:categories")
+include(":feature:goals")
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
- 

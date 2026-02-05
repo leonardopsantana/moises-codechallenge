@@ -6,15 +6,19 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import com.onepercentbetter.database.data.dao.CategoryDao
 import com.onepercentbetter.database.data.dao.FavoriteDao
+import com.onepercentbetter.database.data.dao.GoalDao
 import com.onepercentbetter.database.domain.model.CategoryEntity
+import com.onepercentbetter.database.domain.model.GoalEntity
 import com.onepercentbetter.database.domain.model.MovieEntity
 
-@Database(entities = [MovieEntity::class, CategoryEntity::class], version = 1)
+@Database(entities = [MovieEntity::class, CategoryEntity::class, GoalEntity::class], version = 3)
 abstract class OPBDatabase : RoomDatabase() {
 
     abstract fun favoriteDao(): FavoriteDao
     
     abstract fun categoryDao(): CategoryDao
+
+    abstract fun goalDao(): GoalDao
 
     companion object {
 
@@ -28,6 +32,7 @@ abstract class OPBDatabase : RoomDatabase() {
                         OPBDatabase::class.java,
                         DATABASE_NAME
                     )
+                    .fallbackToDestructiveMigration()
                     .build()
                 }
             }

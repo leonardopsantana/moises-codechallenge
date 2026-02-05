@@ -1,5 +1,6 @@
 plugins {
     id("com.onepercentbetter.android-library")
+    alias(libs.plugins.ksp)
 }
 android {
     buildFeatures {
@@ -23,5 +24,11 @@ dependencies {
     implementation(libs.bundles.kotlin)
     implementation(libs.bundles.networking)
     implementation(libs.bundles.koin)
+    implementation(libs.koin.annotations)
+    ksp(libs.koin.compiler)
     testImplementation(libs.bundles.test)
+}
+
+ksp {
+    arg("KOIN_CONFIG_CHECK","true")
 }
