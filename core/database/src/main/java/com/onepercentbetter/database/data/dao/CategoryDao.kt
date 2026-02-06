@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Update
 import com.onepercentbetter.database.domain.model.CategoryEntity
 import kotlinx.coroutines.flow.Flow
 
@@ -14,4 +15,7 @@ interface CategoryDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertCategory(categoryEntity: CategoryEntity)
+
+    @Update
+    suspend fun updateCategory(categoryEntity: CategoryEntity)
 }

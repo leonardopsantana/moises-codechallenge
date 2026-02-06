@@ -7,7 +7,7 @@
         android:roundIcon="@mipmap/ic_netflix_round"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:name=".splash.CustomApplication">
+        android:name=".CustomApplication">
 
         <activity
             android:name=".MainActivity"

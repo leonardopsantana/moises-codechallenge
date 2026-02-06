@@ -1,8 +1,8 @@
 package com.onepercentbetter.categories.data
 
 import com.onepercentbetter.categories.domain.model.Category
-import com.onepercentbetter.categories.domain.toDomainModel
-import com.onepercentbetter.categories.domain.toEntity
+import com.onepercentbetter.categories.domain.model.toDomainModel
+import com.onepercentbetter.categories.domain.model.toEntity
 import com.onepercentbetter.database.data.dao.CategoryDao
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.map
 interface CategoryRepository {
     fun getAllCategories(): Flow<List<Category>>
     suspend fun insertCategory(category: Category)
+    suspend fun updateCategory(category: Category)
 }
 
 class CategoryRepositoryImpl(
@@ -24,5 +25,9 @@ class CategoryRepositoryImpl(
 
     override suspend fun insertCategory(category: Category) {
         categoryDao.insertCategory(category.toEntity())
+    }
+
+    override suspend fun updateCategory(category: Category) {
+        categoryDao.updateCategory(category.toEntity())
     }
 }

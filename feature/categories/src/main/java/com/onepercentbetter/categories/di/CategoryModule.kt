@@ -6,6 +6,8 @@ import com.onepercentbetter.categories.domain.usecase.AddCategoryUseCase
 import com.onepercentbetter.categories.domain.usecase.AddCategoryUseCaseImpl
 import com.onepercentbetter.categories.domain.usecase.GetCategoriesUseCase
 import com.onepercentbetter.categories.domain.usecase.GetCategoriesUseCaseImpl
+import com.onepercentbetter.categories.domain.usecase.UpdateCategoryUseCase
+import com.onepercentbetter.categories.domain.usecase.UpdateCategoryUseCaseImpl
 import com.onepercentbetter.categories.presentation.screens.CategoryViewModel
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.core.annotation.ComponentScan
@@ -19,8 +21,7 @@ object CategoryModule {
         factory<CategoryRepository> { CategoryRepositoryImpl(get()) }
         factory<GetCategoriesUseCase> { GetCategoriesUseCaseImpl(get()) }
         factory<AddCategoryUseCase> { AddCategoryUseCaseImpl(get()) }
-        viewModel { CategoryViewModel(get(), get()) }
+        factory<UpdateCategoryUseCase> { UpdateCategoryUseCaseImpl(get()) }
+        viewModel { CategoryViewModel(get(), get(), get()) }
     }
 }
-
-

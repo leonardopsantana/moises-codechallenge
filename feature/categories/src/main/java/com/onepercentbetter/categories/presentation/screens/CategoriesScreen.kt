@@ -78,6 +78,7 @@ fun CategoriesScreen(
     val sheetState = rememberModalBottomSheetState()
     val scope = rememberCoroutineScope()
     var showBottomSheet by remember { mutableStateOf(false) }
+    var selectedCategory by remember { mutableStateOf<Category?>(null) }
     val scrollBehavior =
         TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
 
@@ -95,7 +96,10 @@ fun CategoriesScreen(
         floatingActionButtonPosition = FabPosition.Center,
         floatingActionButton = {
             FloatingActionButton(
-                onClick = { showBottomSheet = true },
+                onClick = {
+                    selectedCategory = null
+                    showBottomSheet = true
+                },
                 containerColor = MaterialTheme.colorScheme.primary,
             ) {
                 Icon(Icons.Default.Add, contentDescription = stringResource(R.string.add_category))
@@ -108,7 +112,13 @@ fun CategoriesScreen(
                 .background(MaterialTheme.colorScheme.background)
         ) {
             when (val state = uiState) {
-                is CategoriesUIState.Success -> CategoryGrid(categories = state.categories)
+                is CategoriesUIState.Success -> CategoryGrid(
+                    categories = state.categories,
+                    onCategoryClick = {
+                        selectedCategory = it
+                        showBottomSheet = true
+                    }
+                )
                 is CategoriesUIState.Loading ->
                     CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
 
@@ -123,8 +133,13 @@ fun CategoriesScreen(
             sheetState = sheetState,
         ) {
             AddCategoryForm(
-                onAddCategory = { category ->
-                    viewModel.onAddCategory(category)
+                categoryToEdit = selectedCategory,
+                onSaveCategory = { category ->
+                    if (selectedCategory == null) {
+                        viewModel.onAddCategory(category)
+                    } else {
+                        viewModel.onUpdateCategory(category)
+                    }
                     scope.launch { sheetState.hide() }.invokeOnCompletion {
                         if (!sheetState.isVisible) {
                             showBottomSheet = false
@@ -137,7 +152,10 @@ fun CategoriesScreen(
 }
 
 @Composable
-fun CategoryGrid(categories: List<Category>) {
+fun CategoryGrid(
+    categories: List<Category>,
+    onCategoryClick: (Category) -> Unit
+) {
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         contentPadding = PaddingValues(16.dp),
@@ -145,14 +163,21 @@ fun CategoryGrid(categories: List<Category>) {
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         items(categories) { category ->
-            CategoryCard(category = category)
+            CategoryCard(
+                category = category,
+                onClick = { onCategoryClick(category) }
+            )
         }
     }
 }
 
 @Composable
-fun CategoryCard(category: Category) {
+fun CategoryCard(
+    category: Category,
+    onClick: () -> Unit,
+) {
     Card(
+        modifier = Modifier.clickable(onClick = onClick),
         colors = CardDefaults.cardColors(containerColor = Color(category.color.toColorInt())),
     ) {
         Column(
@@ -186,10 +211,28 @@ fun Color.toHexString(): String {
 }
 
 @Composable
-fun AddCategoryForm(onAddCategory: (Category) -> Unit) {
-    var name by remember { mutableStateOf(TextFieldValue("")) }
-    var selectedColor by remember { mutableStateOf(defaultColors.first()) }
+fun AddCategoryForm(
+    categoryToEdit: Category?,
+    onSaveCategory: (Category) -> Unit
+) {
+    val initialName = categoryToEdit?.name ?: ""
+    val initialColor = categoryToEdit?.color?.let { Color(it.toColorInt()) } ?: defaultColors.first()
+
+    var name by remember { mutableStateOf(TextFieldValue(initialName)) }
+    var selectedColor by remember { mutableStateOf(initialColor) }
     val isButtonEnabled = name.text.isNotBlank()
+
+    val title = if (categoryToEdit == null) {
+        stringResource(R.string.add_new_category)
+    } else {
+        stringResource(R.string.edit_category)
+    }
+
+    val buttonText = if (categoryToEdit == null) {
+        stringResource(R.string.add)
+    } else {
+        stringResource(R.string.update)
+    }
 
     Column(
         modifier =
@@ -198,10 +241,7 @@ fun AddCategoryForm(onAddCategory: (Category) -> Unit) {
                 .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(
-            stringResource(R.string.add_new_category),
-            style = MaterialTheme.typography.headlineSmall
-        )
+        Text(title, style = MaterialTheme.typography.headlineSmall)
         Spacer(modifier = Modifier.height(16.dp))
 
         TextField(
@@ -231,18 +271,19 @@ fun AddCategoryForm(onAddCategory: (Category) -> Unit) {
 
         Button(
             onClick = {
+                val categoryId = categoryToEdit?.id ?: name.text.lowercase()
                 val category =
                     Category(
-                        id = name.text.lowercase(),
+                        id = categoryId,
                         name = name.text,
                         color = selectedColor.toHexString(),
                     )
-                onAddCategory(category)
+                onSaveCategory(category)
             },
             enabled = isButtonEnabled,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Text(stringResource(R.string.add))
+            Text(buttonText)
         }
     }
 }
@@ -286,5 +327,5 @@ fun CategoriesScreenPreview() {
             Category(id = "3", name = "Horror", color = "#0000FF"),
             Category(id = "4", name = "Sci-Fi", color = "#FFFF00"),
         )
-    CategoryGrid(categories = mockCategories)
+    CategoryGrid(categories = mockCategories, onCategoryClick = {})
 }
