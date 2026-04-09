@@ -4,7 +4,6 @@ android_gradle_plugin = "8.2.2"
 koin = "4.0.1"
 koin-annotations-bom = "1.3.0"
 ksp = "1.9.25-1.0.20"
-dokka = "1.9.10"
 kover = "0.7.5"
 detekt = "1.23.6"
 
@@ -54,6 +53,8 @@ android_youtube_player_version = "12.0.0"
 jetbrainsKotlinJvm = "2.0.21"
 junit = "1.3.0"
 espressoCore = "3.7.0"
+media3 = "1.2.0"
+androidx_splashscreen = "1.0.0-beta02"
 
 
 [libraries]
@@ -137,9 +138,14 @@ roomCompiler = { group = "androidx.room", name= "room-compiler", version.ref = "
 roomKtx = { group = "androidx.room", name = "room-ktx", version.ref = "room"}
 
 android_youtube_player = { group = "com.pierfrancescosoffritti.androidyoutubeplayer", name = "core", version.ref = "android_youtube_player_version" }
-dokka = { group = "org.jetbrains.dokka", name = "android-documentation-plugin", version.ref = "dokka" }
 ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junit" }
 espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+androidx_splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "androidx_splashscreen" }
+
+#Media3
+media3_common = { group = "androidx.media3", name = "media3-common", version.ref = "media3" }
+media3_exoplayer = { group = "androidx.media3", name = "media3-exoplayer", version.ref = "media3" }
+media3_ui = { group = "androidx.media3", name = "media3-ui", version.ref = "media3" }
 
 [bundles]
 room = ["roomRuntime","roomKtx"]
@@ -150,6 +156,7 @@ koin = ["koin_android", "koin_compose"]
 test = ["junit", "mockk", "mockk_android", "viewmodel_test", "koin_test","coroutines_test"]
 androidSupport = ["androidx_core", "androidx_appcompat", "androidx_dynamicanimation","google_material"]
 kotlin = ["androidx_core", "kotlin_stdlib", "kotlin_reflect"]
+media3 = ["media3_common", "media3_exoplayer", "media3_ui"]
 
 [plugins]
 android_application = { id = "com.android.application", version.ref = "android_gradle_plugin" }
@@ -159,7 +166,6 @@ kotlin_android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin_kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin" }
 kotlin_parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp"}
-dokka = { id = "org.jetbrains.dokka", version.ref = "dokka"}
 
 kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
 detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }

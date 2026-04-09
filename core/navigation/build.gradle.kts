@@ -1,7 +1,6 @@
 @file:Suppress("UnstableApiUsage")
 plugins {
-    id("com.onepercentbetter.android-library")
-    id("com.onepercentbetter.compose")
+    id("com.moisesai.android-library")
 }
 
 dependencies {

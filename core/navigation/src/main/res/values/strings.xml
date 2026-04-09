@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- region Bottom Nav Items -->
-    <string name="bottom_nav_home">Routine</string>
-    <string name="bottom_nav_categories">Categories</string>
-    <string name="bottom_nav_goals">Goals</string>
-    <!-- endregion Bottom Nav Items -->
-</resources>

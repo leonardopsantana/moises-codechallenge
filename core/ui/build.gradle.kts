@@ -1,11 +1,11 @@
 @file:Suppress("UnstableApiUsage")
 plugins {
-    id("com.onepercentbetter.android-library")
-    id("com.onepercentbetter.compose")
+    id("com.moisesai.android-library")
+    id("com.moisesai.compose")
 }
 
 android {
-    namespace = "com.onepercentbetter.core.ui"
+    namespace = "com.moisesai.core.ui"
 }
 
 dependencies {

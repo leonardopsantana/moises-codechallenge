@@ -1,5 +1,5 @@
 plugins {
-    id("com.onepercentbetter.android-library")
+    id("com.moisesai.android-library")
     alias(libs.plugins.ksp)
 }
 android {
@@ -8,15 +8,11 @@ android {
     }
     buildTypes {
         debug {
-            buildConfigField("String", "HOST", Config.BuildField.host_debug)
-            buildConfigField("String", "API_BEARER_AUTH", Config.BuildField.api_bearer_debug)
-            buildConfigField("String", "PROFILE", Config.BuildField.api_profile_debug)
+            buildConfigField("String", "HOST", Config.BuildField.base_url)
 
         }
         getByName("release") {
-            buildConfigField("String", "HOST", Config.BuildField.host_release)
-            buildConfigField("String", "API_BEARER_AUTH", Config.BuildField.api_bearer_release)
-            buildConfigField("String", "PROFILE", Config.BuildField.api_profile_release)
+            buildConfigField("String", "HOST", Config.BuildField.base_url)
         }
     }
 }

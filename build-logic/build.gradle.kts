@@ -12,9 +12,6 @@ repositories {
 }
 
 dependencies {
-//    compileOnly(libs.compose.gradlePlugin)
-//    implementation(libs.compose.gradlePlugin)
-//    implementation(libs.plugins.compose.compiler)
     implementation(libs.android.gradle.plugin)
     implementation(libs.kotlin.gradle.plugin)
     implementation(libs.kover.gradle.plugin)

@@ -1,5 +1,5 @@
 plugins {
-    id("com.onepercentbetter.android-library")
+    id("com.moisesai.android-library")
 }
 
 dependencies {

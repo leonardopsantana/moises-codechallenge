@@ -1,5 +1,8 @@
 @file:Suppress("UnstableApiUsage")
 
+include(":feature:player")
+
+
 pluginManagement {
     includeBuild("build-logic")
     repositories {
@@ -20,13 +23,10 @@ dependencyResolutionManagement {
 include(":app")
 include(":core")
 include(":core:common")
-include(":core:database")
 include(":core:ui")
 include(":core:navigation")
 include(":core:networking")
 include(":feature")
-include(":feature:routine")
-include(":feature:categories")
-include(":feature:goals")
+include(":feature:home")
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
